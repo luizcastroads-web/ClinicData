@@ -330,6 +330,99 @@
   .slide{display:none;}
   .slide.active{display:block;}
 
+  /* TELA 4 — AUDITORIA */
+  .alert-banner{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    background:#FBEDE9;
+    border:1px solid #E3B4A3;
+    border-radius:8px;
+    padding:14px 16px;
+    margin-bottom:24px;
+  }
+  .alert-icon{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:#fff;
+    background:var(--danger);
+    width:22px;height:22px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+    margin-top:1px;
+  }
+  .alert-text-title{font-size:13px;font-weight:600;color:var(--danger);margin-bottom:2px;}
+  .alert-text-body{font-size:13px;color:var(--ink-soft);}
+  .audit-filters{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+  }
+  .audit-filters .field{flex:1;}
+  .audit-table td, .audit-table th{padding:12px;}
+  .flag-row{background:#FBEDE9;}
+  .badge{
+    font-family:var(--font-mono);
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    padding:3px 9px;
+    border-radius:20px;
+    display:inline-block;
+  }
+  .badge-ok{background:var(--teal-pale);color:var(--teal-dark);}
+  .badge-flag{background:#F6D3C7;color:var(--danger);}
+  .detail-link{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--teal-dark);
+    text-decoration:underline;
+    cursor:pointer;
+    background:none;
+    border:none;
+    padding:0;
+  }
+
+  /* painel de detalhe do acesso (modal simples) */
+  .overlay{
+    display:none;
+    position:absolute;
+    inset:0;
+    background:rgba(19,50,46,0.45);
+    align-items:center;
+    justify-content:center;
+    z-index:5;
+  }
+  .overlay.open{display:flex;}
+  .detail-panel{
+    background:#fff;
+    border-radius:12px;
+    width:420px;
+    max-width:88%;
+    padding:26px 28px;
+    border:1px solid var(--line);
+  }
+  .detail-panel h3{
+    font-family:var(--font-display);
+    font-size:17px;
+    font-weight:600;
+    margin:0 0 4px;
+    color:var(--danger);
+  }
+  .detail-panel .sub{font-size:12px;color:var(--ink-soft);margin-bottom:18px;}
+  .detail-row{
+    display:flex;
+    justify-content:space-between;
+    padding:9px 0;
+    border-bottom:1px solid var(--line);
+    font-size:13px;
+  }
+  .detail-row:last-of-type{border-bottom:none;}
+  .detail-row span:first-child{color:var(--ink-soft);}
+  .detail-row span:last-child{font-weight:500;text-align:right;}
+  .detail-close{margin-top:20px;width:100%;}
+
   @media (max-width:640px){
     .grid-2{grid-template-columns:1fr;}
     .role-grid{grid-template-columns:1fr 1fr;}
@@ -356,6 +449,7 @@
       <div class="tab active" data-tab="0">01 · Login</div>
       <div class="tab" data-tab="1">02 · Cadastro</div>
       <div class="tab" data-tab="2">03 · Consulta</div>
+      <div class="tab" data-tab="3">04 · Auditoria</div>
     </div>
 
     <div class="card">
@@ -367,7 +461,7 @@
             <div class="card-eyebrow">Tela 01</div>
             <div class="card-title">Login</div>
           </div>
-          <div class="screen-num">1 / 3</div>
+          <div class="screen-num">1 / 4</div>
         </div>
         <div class="card-body">
           <div class="login-wrap">
@@ -398,7 +492,7 @@
             <div class="card-eyebrow">Tela 02</div>
             <div class="card-title">Cadastro de paciente</div>
           </div>
-          <div class="screen-num">2 / 3</div>
+          <div class="screen-num">2 / 4</div>
         </div>
         <div class="card-body">
           <div class="grid-2">
@@ -437,7 +531,7 @@
             <div class="card-eyebrow">Tela 03</div>
             <div class="card-title">Consulta de pacientes</div>
           </div>
-          <div class="screen-num">3 / 3</div>
+          <div class="screen-num">3 / 4</div>
         </div>
         <div class="card-body">
           <div class="search-row">
@@ -495,6 +589,87 @@
         </div>
       </div>
 
+      <!-- TELA 4: AUDITORIA -->
+      <div class="slide" id="slide-3" style="position:relative;">
+        <div class="card-topbar">
+          <div>
+            <div class="card-eyebrow">Tela 04</div>
+            <div class="card-title">Auditoria de acessos</div>
+          </div>
+          <div class="screen-num">4 / 4</div>
+        </div>
+        <div class="card-body">
+
+          <div class="alert-banner">
+            <div class="alert-icon">!</div>
+            <div>
+              <div class="alert-text-title">1 acesso não autorizado identificado</div>
+              <div class="alert-text-body">O registro abaixo foi sinalizado por não corresponder a um atendimento em andamento. Clique em "Ver detalhes" para investigar.</div>
+            </div>
+          </div>
+
+          <div class="audit-filters">
+            <input class="field" type="text" placeholder="Pesquisar por usuário ou paciente" disabled>
+            <input class="field" type="text" placeholder="Período (dd/mm/aaaa a dd/mm/aaaa)" disabled style="max-width:220px;">
+            <button class="btn btn-primary" style="white-space:nowrap;">Filtrar</button>
+          </div>
+
+          <table class="table audit-table">
+            <thead>
+              <tr>
+                <th>Usuário</th>
+                <th>Data / hora</th>
+                <th>Paciente</th>
+                <th>Dado acessado</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="patient-name">Carla Nunes</div><div class="patient-sub">Secretária</div></td>
+                <td>05/11/2026 · 09:12</td>
+                <td>Maria Souza</td>
+                <td>Telefone, CPF</td>
+                <td><span class="badge badge-ok">Autorizado</span></td>
+                <td></td>
+              </tr>
+              <tr class="flag-row">
+                <td><div class="patient-name">R. Almeida</div><div class="patient-sub">Perfil: Secretária</div></td>
+                <td>07/11/2026 · 23:47</td>
+                <td>João Pereira</td>
+                <td>CPF, informações de saúde</td>
+                <td><span class="badge badge-flag">Não autorizado</span></td>
+                <td><button class="detail-link" id="open-detail">Ver detalhes</button></td>
+              </tr>
+              <tr>
+                <td><div class="patient-name">Dr. Eduardo Melo</div><div class="patient-sub">Médico</div></td>
+                <td>08/11/2026 · 14:03</td>
+                <td>Ana Lima</td>
+                <td>Informações de saúde</td>
+                <td><span class="badge badge-ok">Autorizado</span></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="overlay" id="detail-overlay">
+          <div class="detail-panel">
+            <h3>Acesso não autorizado</h3>
+            <div class="sub">Registro de auditoria · ID #A-00734</div>
+            <div class="detail-row"><span>Quem acessou</span><span>R. Almeida (login: r.almeida)</span></div>
+            <div class="detail-row"><span>Perfil usado</span><span>Secretária</span></div>
+            <div class="detail-row"><span>Quando</span><span>07/11/2026 às 23:47</span></div>
+            <div class="detail-row"><span>Paciente consultado</span><span>João Pereira</span></div>
+            <div class="detail-row"><span>Dados visualizados</span><span>CPF, informações de saúde</span></div>
+            <div class="detail-row"><span>Operação realizada</span><span>Visualizar cadastro</span></div>
+            <div class="detail-row"><span>Fora do expediente</span><span>Sim (23:47, sem atendimento aberto)</span></div>
+            <button class="btn btn-ghost detail-close" id="close-detail">Fechar</button>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -504,6 +679,7 @@
       <div class="dot active" data-dot="0"></div>
       <div class="dot" data-dot="1"></div>
       <div class="dot" data-dot="2"></div>
+      <div class="dot" data-dot="3"></div>
     </div>
     <button class="nav-btn" id="next-btn">Próxima</button>
   </div>
@@ -543,6 +719,14 @@
       btn.classList.add('sel');
     });
   });
+
+  const openDetailBtn = document.getElementById('open-detail');
+  const closeDetailBtn = document.getElementById('close-detail');
+  const overlay = document.getElementById('detail-overlay');
+  if(openDetailBtn){
+    openDetailBtn.addEventListener('click', () => overlay.classList.add('open'));
+    closeDetailBtn.addEventListener('click', () => overlay.classList.remove('open'));
+  }
 
   goTo(0);
 </script>
